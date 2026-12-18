@@ -3,7 +3,7 @@
 ![Rank](https://make.fun/badge/best-card-game-20261218-0000/rank.svg)
 ![Repository rank](https://make.fun/badge/best-card-game-20261218-0000/kupa208/lantern-duel-entry/rank.svg)
 ![Repository reward](https://make.fun/badge/best-card-game-20261218-0000/kupa208/lantern-duel-entry/reward.svg)
-Link: https://make.fun/bounty/best-card-game-20261218-0000
+An entry for [Make the best card game](https://make.fun/bounty/best-card-game-20261218-0000) on make.fun.
 
 A 1v1 card duel at a night market lantern table. You face three rival
 keepers in a ladder: Moth Keeper Pip, River Witch Sella, and Ember
