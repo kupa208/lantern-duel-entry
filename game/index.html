@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Duel</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="sky" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="stars"></div>
+    <div class="roofs"></div>
+  </div>
+
+  <!-- Title screen -->
+  <section id="screen-title" class="screen">
+    <div class="title-lanterns" aria-hidden="true">
+      <div class="hang-lantern fire"><span></span></div>
+      <div class="hang-lantern water big"><span></span></div>
+      <div class="hang-lantern wind"><span></span></div>
+    </div>
+    <p class="kicker">A night market card duel</p>
+    <h1 class="game-title">LANTERN<br>DUEL</h1>
+    <p class="tagline">Outplay three rival keepers at the lantern table.<br>Read their element. Counter it. Snuff their light.</p>
+    <div class="title-cycle" id="title-cycle"></div>
+    <div class="ladder-preview" id="ladder-preview"></div>
+    <button id="btn-start" class="big-button" type="button">Light the first lantern</button>
+    <p class="keys-hint">Mouse: click a card, click again to play &nbsp;·&nbsp; Keys 1 to 7 select, Enter plays, E ends turn</p>
+  </section>
+
+  <!-- Duel table -->
+  <section id="screen-duel" class="screen hidden">
+    <header class="rival-bar">
+      <div class="fighter rival-card">
+        <div class="avatar" id="rival-avatar"></div>
+        <div class="fighter-info">
+          <div class="fighter-name"><span id="rival-name">Rival</span><span class="match-tag" id="match-tag">Match 1 of 3</span></div>
+          <div class="hp-row">
+            <div class="hp-bar"><div class="hp-fill rival-fill" id="rival-hp-fill"></div><span class="hp-text" id="rival-hp-text">20 / 20</span></div>
+            <div class="shield-chip hidden" id="rival-shield"></div>
+          </div>
+          <div class="status-row">
+            <span class="attune-chip" id="rival-attune"></span>
+            <span class="energy-pips" id="rival-energy"></span>
+          </div>
+        </div>
+      </div>
+      <div class="rival-hand-wrap">
+        <div class="hand-label" id="rival-hand-label">Rival hand</div>
+        <div class="rival-hand" id="rival-hand"></div>
+      </div>
+      <div class="deck-box">
+        <div class="deck-pile rival-deck" id="rival-deck"></div>
+        <div class="deck-count" id="rival-deck-count"></div>
+      </div>
+    </header>
+
+    <main class="table">
+      <div class="table-lantern left fire" aria-hidden="true"><span></span></div>
+      <div class="table-lantern right water" aria-hidden="true"><span></span></div>
+      <aside class="cycle-panel" id="cycle-panel"></aside>
+      <div class="play-zone">
+        <div class="played-slot rival-played" id="rival-played"></div>
+        <div class="versus-badge" id="turn-banner">Your turn</div>
+        <div class="played-slot player-played" id="player-played"></div>
+      </div>
+      <aside class="log-panel">
+        <h2>Duel log</h2>
+        <ul id="duel-log"></ul>
+        <div class="counter-tip" id="counter-tip"></div>
+      </aside>
+      <div id="floaters" aria-hidden="true"></div>
+    </main>
+
+    <footer class="player-bar">
+      <div class="fighter player-card">
+        <div class="avatar player-avatar" id="player-avatar"></div>
+        <div class="fighter-info">
+          <div class="fighter-name"><span>You, Lantern Keeper</span><span class="deck-inline" id="player-deck-count"></span></div>
+          <div class="hp-row">
+            <div class="hp-bar"><div class="hp-fill player-fill" id="player-hp-fill"></div><span class="hp-text" id="player-hp-text">20 / 20</span></div>
+            <div class="shield-chip hidden" id="player-shield"></div>
+          </div>
+          <div class="status-row">
+            <span class="attune-chip" id="player-attune"></span>
+            <span class="energy-pips" id="player-energy"></span>
+          </div>
+        </div>
+      </div>
+      <div class="player-hand" id="player-hand"></div>
+      <div class="turn-controls">
+        <button id="btn-end-turn" class="big-button end-turn" type="button">End turn</button>
+        <p class="keys-hint small">1 to 7 select · Enter play<br>E or Space end turn · M mute</p>
+        <button id="btn-mute" class="ghost-button" type="button">Sound: on</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- End screen: win and loss share the frame, content swaps -->
+  <section id="screen-end" class="screen hidden">
+    <div class="end-lanterns" aria-hidden="true">
+      <div class="hang-lantern fire"><span></span></div>
+      <div class="hang-lantern wind big"><span></span></div>
+      <div class="hang-lantern water"><span></span></div>
+    </div>
+    <p class="kicker" id="end-kicker">Match won</p>
+    <h1 class="end-title" id="end-title">VICTORY</h1>
+    <p class="tagline" id="end-text"></p>
+    <div class="end-stats" id="end-stats"></div>
+    <div class="end-buttons">
+      <button id="btn-next" class="big-button" type="button">Next rival</button>
+      <button id="btn-restart" class="ghost-button light" type="button">Restart the ladder</button>
+    </div>
+    <p class="keys-hint">Enter continues · R restarts the ladder</p>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
